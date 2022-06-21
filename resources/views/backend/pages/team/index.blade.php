@@ -1,0 +1,242 @@
+@extends('backend.layouts.master')
+
+@section('title')
+   Team - Dashboard
+@endsection
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset('backend/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}">
+    {{-- select2 --}}
+    <link rel="stylesheet" href="{{ asset('backend/plugins/select2/css/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css') }}">
+@endsection
+
+@section('back-content')
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1 class="m-0 text-dark">Team</h1>
+        </div><!-- /.col -->
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
+            <li class="breadcrumb-item active">All Team</li>
+          </ol>
+        </div><!-- /.col -->
+      </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </div>
+  <!-- /.content-header -->
+
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      <!-- Small boxes (Stat box) -->
+      <div class="row">
+        <div class="col-lg-7 col-md-7 col-12">
+          <!-- small box -->
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">All Team Member</h3>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <table id="imageTbl" class="table table-bordered table-striped">
+                <thead>
+                <tr>
+                  <th width="5%">#SL</th>
+                  <th width="5%">Name</th>
+                  <th width="15%">Designation</th>
+                  <th width="50%">Image</th>
+                  <th width="20%">Status</th>
+                  <th >Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                    @foreach ($teams as $key=>$team)
+                        <tr>
+                            <td>{{$loop->index+1}}</td>
+                            <td>{{$team->name}}</td>
+                            <td>{{$team->designation}}</td>
+                            <td>
+                                <img src="{{ URL::to($team->image) }}" alt="Feature Image" style="height: 60px; width: 100px;">
+                            </td>
+                            <td>
+                                @if($team->status == 1)
+                                    <span class="right badge badge-success"> Yes </span>
+                                @else
+                                <span class="right badge badge-danger">No</span>
+                                @endif
+                            </td>
+                            <td>
+                                <a href="{{ route('admin.team.edit',$team->id) }}" class="btn btn-success btn-sm"><i class="fas fa-edit"></i></a>
+                                <a onclick="return confirm('Are you sure? Please check again.')" href="{{ route('admin.team.delete',$team->id) }}" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></a>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+              </table>
+            </div>
+        </div>
+        <!-- ./col -->
+      </div>
+        <div class="col-lg-5 col-md-5 col-12">
+          <!-- small box -->
+            <form action="{{ route('admin.team.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">New Team Member</h3>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter name">
+                        </div>
+                        <div class="form-group">
+                            <label for="designation">Designation</label>
+                            <input type="text" class="form-control" id="designation" name="designation" placeholder="Enter designation">
+                        </div>
+                        <div class="form-group">
+                            <label for="details">Details</label>
+                            <textarea class="form-control" rows="5" name="details" placeholder="Place some text here"></textarea>
+                            @if ($errors->has('details'))
+                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                    details details is erquired.
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="form-group">
+                            <label for="image">Image</label>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input upload" id="image" name="image" type="file" accept="image/*" required onchange="readURL(this);">
+                                    <label class="custom-file-label" for="image">Choose file</label>
+                                </div>
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="">Upload</span>
+                                </div>
+                                @if ($errors->has('image'))
+                                    <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                        Image is erquired.
+                                    </div>
+                                @endif
+                            </div><br>
+                            <div class="newEmployeeUploadImg"><img id="photo" src="#" /></div>
+                        </div>
+
+                        <table class="table table-striped">
+                            <thead>
+                                <tr class="bg-primary">
+                                    <th style="color:#fff;" >Social icon</th>
+                                    <th style="color:#fff;" >Link</th>
+                                    <th width="160" class="text-center" style="color:#fff;">Add / Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody id="diagnosis">
+                                <tr>
+                                    <td>
+                                        <input type="text" name="icon[]" autocomplete="off" class="form-control" placeholder="https://fontawesome.com/v4.7.0/icons/" >
+                                    </td>
+
+                                    <td>
+                                        <input type="text" name="link[]" class="form-control" placeholder="https://"  >
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn btn-group">
+                                        <button type="button" class="btn btn-sm btn-primary DiaAddBtn">+</button>
+                                        <button type="button" class="btn btn-sm btn-danger DiaRemoveBtn">-</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="form-group row">
+                            <div class="col-lg-3 col-md-3 col-12">
+                                <label for="name">Status</label>
+                            </div>
+                            <div class="col-lg-9 col-md-9 col-12">
+                                <div>
+                                    <input class="" type="radio" name="status" id="exampleRadios211" value="1" >
+                                    <label class="" for="exampleRadios211">Yes</label>
+                                </div>
+                                <div>
+                                    <input class="" type="radio" name="status" id="exampleRadios212" value="0" checked>
+                                    <label class="" for="exampleRadios212">No</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- ./col -->
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->
+@endsection
+
+@section('js')
+    <script src="{{ asset('backend/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('backend/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('backend/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
+    <script src="{{ asset('backend/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
+    <!-- Select2 -->
+    <script src="{{ asset('backend/plugins/select2/js/select2.full.min.js') }}"></script>
+
+    <script>
+        $(function () {
+          $("#imageTbl").DataTable({
+            "responsive": true,
+            "autoWidth": false,
+          });
+        });
+
+        // this function for image show when select image to upload database------------
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e){
+                    $('#photo')
+                        .attr('src', e.target.result)
+                        .width(80)
+                        .height(80);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $(function () {
+            $('.select2').select2();
+        });
+    </script>
+    <script>
+    $(document).ready(function() {
+      //#------------------------------------
+      //   STARTS OF DIAGNOSIS
+      //#------------------------------------
+      //add row
+      $('body').on('click','.DiaAddBtn' ,function() {
+          var itemData = $(this).parent().parent().parent();
+          $('#diagnosis').append("<tr>"+itemData.html()+"</tr>");
+          $('#diagnosis tr:last-child').find(':input').val('');
+      });
+      //remove row
+      $('body').on('click','.DiaRemoveBtn' ,function() {
+          $(this).parent().parent().parent().remove();
+      });
+
+    });
+  </script>
+@endsection

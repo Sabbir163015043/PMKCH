@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateClientDepositsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('client_deposits', function (Blueprint $table) {
+            $table->id();
+            $table->integer('client_id');
+            $table->string('deposit_no', 50);
+            $table->double('deposit_amount', 14,2)->default(0);
+            $table->date('deposit_date');
+            $table->string('remark')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('client_deposits');
+    }
+}
