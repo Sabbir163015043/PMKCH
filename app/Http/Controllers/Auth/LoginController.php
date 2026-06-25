@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
@@ -43,30 +44,33 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        $input = $request->all();
-
-        $this->validate($request, [
-            'email' => 'required|email',
+        $request->validate([
+            'login' => 'required',
             'password' => 'required',
         ]);
 
-        if(auth()->attempt(array('email' => $input['email'], 'password' => $input['password'])))
-        {
-            if (auth()->user()->role_id == 1 || auth()->user()->role_id == 2) {
-                return redirect()->route('admin.dashboard');
-            }elseif (auth()->user()->role_id == 3 || auth()->user()->role_id == 4) {
+            $loginType = filter_var($request->login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+            $credentials = [
+                $loginType => $request->login,
+                'password' => $request->password,
+            ];
+
+            if (Auth::attempt($credentials, $request->remember)) {
+
+                $user = Auth::user();
+
+                if (in_array($user->role_id, [1, 2, 3, 4, 5,6])) {
+                    return redirect()->route('admin.dashboard');
+                }
+
                 return redirect()->route('home');
-                // return view('welcome');
-            }else{
-                return redirect()->route('home');
-                // return view('welcome');
             }
-        }else{
-            // return redirect()->route('login');
-            // return view('welcome');
-            return redirect()->route('home');
+
+            return back()->withErrors([
+                'login' => 'Invalid email/username or password.',
+            ])->withInput();
         }
 
     }
 
-}

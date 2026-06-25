@@ -78,10 +78,7 @@ class WebsiteController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request,[
-            'title' => 'required',
-            'email' => 'required',
-            'address' => 'required',
-            'phone' => 'required',
+            'title' => 'required'
         ]);
 
         $data = array();
@@ -143,7 +140,7 @@ class WebsiteController extends Controller
                 }
             }
         }
-        
+
         // for White logo
         $logo2 = $request->file('logo2');
         $slug_1 = 'logo2';
@@ -172,9 +169,35 @@ class WebsiteController extends Controller
                 }
             }
         }
-        
-        $icon =trim(implode("|",$request->icon),"|");
-        $link =trim(implode("|",$request->link),"|");
+        // for Login Image
+        $image = $request->file('image');
+        $slug_1 = 'image';
+        if (isset($image))
+        {
+            $favicon_name = Str::random(20);
+            $ext = strtolower($image->getClientOriginalExtension());
+            $image_full_name = $favicon_name.'.'.$ext;
+            $upload_path = 'backend/img/website/';
+            $image_url = $upload_path.$image_full_name;
+            $success = $image->move($upload_path, $image_full_name);
+
+            if ($success) {
+                $image_image = $image_url;
+                $old_img = DB::table('websites')->where('id', $id)->first();
+                $old_img_path = $old_img->image;
+                if($old_img_path){
+                    if(file_exists($old_img_path)){
+                        unlink($old_img_path);
+                    }
+                    $image_image = $image_url;
+                    $data['image'] = $image_image;
+                }else{
+                    $image_image = $image_url;
+                    $data['image'] = $image_image;
+                }
+            }
+        }
+
 
         $data['title'] = $request->title;
         $data['description'] = $request->description;
@@ -184,18 +207,19 @@ class WebsiteController extends Controller
         $data['email2'] = $request->email2;
         $data['address'] = $request->address;
         $data['phone'] = $request->phone;
+        $data['time'] = $request->time;
+        $data['days'] = $request->days;
         $data['phone2'] = $request->phone2;
         $data['twitter_api'] = $request->twitter_api;
         $data['google_map'] = $request->google_map;
-        $data['icon'] = $icon;
-        $data['link'] = $link;
+        $data['map'] = $request->map;
 
         $update_result = DB::table('websites')->where('id', $id)->update($data);
 
         if($update_result){
-            return redirect()->back()->with('message','Website info upadated Successfully!');
+            return redirect()->back()->with('warning','Website Site Setting upadated Successfully!');
         }else{
-             return redirect()->back()->with('error','Website info dose not upadated Successfully!');
+             return redirect()->back()->with('error','Website Site Setting dose not upadated Successfully!');
         }
     }
 

@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Doctor;
+use App\Models\Admin\Category;
+use App\Models\Admin\Website;
+use App\Models\DoctorProfile;
+use Illuminate\Support\Facades\DB;
 
 class DoctorController extends Controller
 {
@@ -16,8 +20,9 @@ class DoctorController extends Controller
      */
     public function index()
     {
-        $doctor = Doctor::latest()->first();
-        return view('backend.pages.doctor.index', compact('doctor'));
+        $website = Website::latest()->first();
+        $doctors = DoctorProfile::orderBy('id', 'DESC')->get();
+        return view('backend.pages.pmkh-profile.doctor', compact('doctors','website'));
     }
 
     /**
@@ -27,7 +32,9 @@ class DoctorController extends Controller
      */
     public function create()
     {
-        //
+        $website = Website::latest()->first();
+        $categorys = Category::orderBy('id', 'DESC')->get();
+        return view('backend.pages.pmkh-profile.create-doctor', compact('categorys', 'website'));
     }
 
     /**
@@ -38,7 +45,35 @@ class DoctorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // return $request;
+       $validatedData = $request->validate([
+            
+            'title' => 'required|min:3|max:255',
+            'details' => 'required',
+            'image' => 'required',
+        ]);
+
+        $doctors = new DoctorProfile();
+        $doctors->cat_id = $request->input('cat_id');
+        $doctors->title = Str::ucfirst($request->input('title'));
+        $doctors->slug = Str::slug($request->input('title'));
+        $doctors->speciality = $request->input('speciality');
+        $doctors->degree = $request->input('degree');
+        $doctors->details = $request->input('details');
+
+        $feature_image = $request->file('image');
+
+        if(isset($feature_image)){
+            $feature_image_name = Str::random(20);
+            $feature_image_ext = strtolower($feature_image->getClientOriginalExtension());
+            $feature_image_full_name = $feature_image_name.'.'.$feature_image_ext;
+            $feature_image_upload_path = 'backend/img/doctor/';
+            $feature_image_image_url = $feature_image_upload_path.$feature_image_full_name;
+            $feature_image_success = $feature_image->move($feature_image_upload_path, $feature_image_full_name);
+            $doctors->image = $feature_image_image_url;
+        }
+        $doctors->save();
+        return redirect()->back()->with('message','Doctor added Successfully');
     }
 
     /**
@@ -60,8 +95,11 @@ class DoctorController extends Controller
      */
     public function edit($id)
     {
-        $doctor = Doctor::find($id);
-        return view('backend.pages.doctor.edit', compact('doctor'));
+        $website = Website::latest()->first();
+        $categorys = Category::all();
+        $doctors = DB::table('doctor_profiles')->where('id', $id)->first();
+
+        return view('backend.pages.pmkh-profile.edit-doctor', compact('doctors','website','categorys'));
     }
 
     /**
@@ -73,31 +111,34 @@ class DoctorController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $doctor = Doctor::find($id);
-        $doctor->name = $request->name;
-        $doctor->designation = $request->designation;
-        $doctor->degree = $request->degree;
-        $doctor->details = $request->details;
+        // return $request;
+        $doctors = DoctorProfile::find($id);        
+        $doctors->cat_id = $request->input('cat_id');
+        $doctors->title = Str::ucfirst($request->input('title'));
+        $doctors->slug = Str::slug($request->input('title'));
+        $doctors->speciality = $request->input('speciality');
+        $doctors->degree = $request->input('degree');
+        $doctors->details = $request->input('details');
 
         $image = $request->file('image');
         if(isset($image)){
             $image_name = Str::random(20);
             $image_ext = strtolower($image->getClientOriginalExtension());
             $image_full_name = $image_name.'.'.$image_ext;
-            $image_upload_path = 'backend/img/about/';
+            $image_upload_path = 'backend/img/doctor/';
             $image_image_url = $image_upload_path.$image_full_name;
             $image_success = $image->move($image_upload_path, $image_full_name);
             if ($image_success) {
-                $old_feature_img_path = $doctor->image;
+                $old_feature_img_path = $doctors->image;
                 if(file_exists($old_feature_img_path)){
                     unlink($old_feature_img_path);
                 }
-                $doctor->image = $image_image_url;
+                $doctors->image = $image_image_url;
             }
         }
 
-        $doctor->save();
-        return redirect('admin/doctor')->with('message','Factory updated Successfully');
+        $doctors->save();
+        return redirect('admin/doctor')->with('warning','Doctor Profile updated Successfully....');
     }
 
     /**
@@ -108,6 +149,14 @@ class DoctorController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $doctors = DoctorProfile::find($id);
+        $old_feature_img_path = $doctors->image;
+        if(file_exists($old_feature_img_path)){
+            unlink($old_feature_img_path);
+        }
+
+        $doctors->delete();
+
+        return redirect()->back()->with('error','Doctor Profile deleted Successfully!');
     }
 }

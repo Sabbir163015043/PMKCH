@@ -94,7 +94,7 @@ class ClientReviewController extends Controller
         $client_review->save();
 
 
-        return redirect()->route('admin.clientreview')->with('message','Client Review added Successfully');
+        return redirect()->route('admin.clientreview')->with('message','Client Review Update Successfully');
     }
 
 
@@ -128,7 +128,7 @@ class ClientReviewController extends Controller
 
         $post->delete();
 
-        return redirect()->back()->with('message','Review deleted Successfully!');
+        return redirect()->back()->with('warning','Review deleted Successfully!');
     }
 
 }

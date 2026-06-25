@@ -38,7 +38,7 @@ class PostController extends Controller
     public function create()
     {
         $website = Website::latest()->first();
-        $categorys = Category::all();
+        $categorys = Category::orderBy('id', 'DESC')->get();
         $divisions = Division::all();
         $districts = District::all();
         return view('backend.pages.post.postcreate', compact('categorys', 'website','divisions','districts'));
@@ -208,6 +208,6 @@ class PostController extends Controller
 
         $post->delete();
 
-        return redirect()->back()->with('message','Post deleted Successfully!');
+        return redirect()->back()->with('warning','Post deleted Successfully!');
     }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\ImageGallery;
+use App\Models\Backend\ImageCat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -19,26 +20,11 @@ class ImageGalleryController extends Controller
     public function index()
     {
         $website = Website::latest()->first();
-        $images = ImageGallery::all();
-        return view('backend.pages.image-gallery.index', compact('images', 'website'));
+        $categorys = ImageCat::orderBy('id', 'DESC')->get();
+        $images = ImageGallery::orderBy('id', 'DESC')->get();
+        return view('backend.pages.gallery.image', compact('categorys','images', 'website'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+    
     public function store(Request $request)
     {
         $validatedData = $request->validate([
@@ -47,6 +33,7 @@ class ImageGalleryController extends Controller
 
         $img_gallery = new ImageGallery();
         $img_gallery->title = $request->title;
+        $img_gallery->cat_id = $request->input('cat_id');
         $img_gallery->status = $request->status;
         $image = $request->file('gal_image');
         if(isset($image)){
@@ -105,6 +92,7 @@ class ImageGalleryController extends Controller
     {
         $data = array();
         $data['title'] = $request->input('title');
+        $data['cat_id'] = $request->input('cat_id');
         $data['status'] = $request->input('status');
         $image = $request->file('gal_image');
 
@@ -126,7 +114,7 @@ class ImageGalleryController extends Controller
                     if ($old_feature_img_dlt) {
                         $update_user = DB::table('image_galleries')->where('id', $id)->update($data);
                         if ($update_user) {
-                            return redirect()->back()->with('message','Image upadated Successfully!');
+                            return redirect()->back()->with('warning','Image upadated Successfully!');
                         }else{
                             return redirect()->back()->with('error','Image dose not updated!');
                         }
@@ -142,7 +130,7 @@ class ImageGalleryController extends Controller
         }else{
             $update_user = DB::table('image_galleries')->where('id', $id)->update($data);
             if ($update_user) {
-                return redirect()->back()->with('message','Image upadated Successfully!');
+                return redirect()->back()->with('warning','Image upadated Successfully!');
             }else{
                 return redirect()->back()->with('error','Image dose not updated!');
             }
@@ -163,7 +151,7 @@ class ImageGalleryController extends Controller
             unlink($old_img_path);
             $delete = DB::table('image_galleries')->where('id', $id)->delete();
             if($delete){
-                return redirect()->back()->with('message','Image deleted Successfully!');
+                return redirect()->back()->with('error','Image deleted Successfully!');
             }else{
                 return redirect()->back()->with('error','Have some errors!!');
             }

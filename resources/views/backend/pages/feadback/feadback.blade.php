@@ -28,12 +28,12 @@ Customer Feadback - Dashboard
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1 class="m-0 text-dark">Post</h1>
+          <h1 class="m-0 text-dark">Feadbacks</h1>
         </div><!-- /.col -->
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
             <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">All Posts</li>
+            <li class="breadcrumb-item active">All Feadback</li>
           </ol>
         </div><!-- /.col -->
       </div><!-- /.row -->
@@ -54,10 +54,10 @@ Customer Feadback - Dashboard
                 <tr>
                     <th width="5%">#SL</th>
                     <th width="10%">Name</th>
-                    <th width="10%">Email</th>
-                    <th width="10%">Phone</th>
+                    <th width="20%">Email</th>
+                    <!-- <th width="10%">Phone</th>
                     <th width="10%">Department</th>
-                    <th width="10%">Company Name</th>
+                    <th width="10%">Company Name</th> -->
                     <th width="40%">Message</th>
                     <th width="6%">Action</th>
                 </tr>
@@ -68,9 +68,9 @@ Customer Feadback - Dashboard
                             <td>{{ $key+1 }}</td>
                             <td>{{ $feadback->name }}</td>
                             <td>{{ $feadback->email }}</td>
-                            <td>{{ $feadback->phone }}</td>
+                            <!-- <td>{{ $feadback->phone }}</td>
                             <td>{{ $feadback->department }}</td>
-                            <td>{{ $feadback->company }}</td>
+                            <td>{{ $feadback->company }}</td> -->
                             <td>{{ $feadback->message }}</td>
                             <td>
                                 

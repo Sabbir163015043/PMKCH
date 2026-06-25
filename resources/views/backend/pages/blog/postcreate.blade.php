@@ -54,31 +54,25 @@ Create Blog - Dashboard
             <div class="card-body">
                 <form class="" action="{{ route('admin.blog.store') }}" method="POST" novalidate="novalidate" enctype="multipart/form-data">
                     @csrf
-                    {{-- <div class="form-group row">
-                        <div class="col-lg-12 col-md-12 col-12">
-                            <label for="title">Post Category</label>
-                            <select class="form-control select2" style="width: 100%;" name="cat_id" onchange="showType(this)">
-                                <option selected="selected" value="">---Select One---</option>
-                                @foreach ($categorys as $category)
-                                    <option value="{{ $category->id }}">{{ $category->cat_name }}</option>
-                                @endforeach
-                            </select>
-                            @if ($errors->has('cat_id'))
+                    <div class="form-group row">
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <label for="title">Blog Title</label>
+                            <input type="text" class="form-control" id="title" name="title" placeholder="Enter Blog title">
+                            @if ($errors->has('title'))
                                 <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Category is erquired.
+                                    Blog title is erquired.
                                 </div>
                             @endif
                         </div>
-                    </div> --}}
-
-                    <div class="form-group">
-                        <label for="title">Blog Title</label>
-                        <input type="text" class="form-control" id="title" name="title" placeholder="Enter Post title">
-                        @if ($errors->has('title'))
-                            <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                Post title is erquired.
-                            </div>
-                        @endif
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <label for="type">Blog Type</label>
+                            <input type="text" class="form-control" id="type" name="type" placeholder="Enter Blog Type">
+                            @if ($errors->has('type'))
+                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                    Blog Type is erquired.
+                                </div>
+                            @endif
+                        </div>
                     </div>
 
                     <div class="form-group row">
@@ -103,17 +97,17 @@ Create Blog - Dashboard
                     </div>
 
                     <div class="form-group">
-                        <label for="short_description">Short Description</label>
+                        <label for="short_description">Short Note</label>
                         <textarea class="form-control" rows="5" name="short_description" placeholder="Place some text here"></textarea>
                         @if ($errors->has('short_description'))
                             <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                Post details is erquired.
+                                Blog details is erquired.
                             </div>
                         @endif
                     </div>
 
                     <div class="form-group">
-                        <label for="details">Long Description</label>
+                        <label for="details">Details</label>
                         <textarea id="mytextarea" class="textarea" rows="10" name="details" placeholder="Place some text here"></textarea>
                         @if ($errors->has('details'))
                             <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
@@ -121,30 +115,8 @@ Create Blog - Dashboard
                             </div>
                         @endif
                     </div>
-
-                    <div class="form-group row">
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="meta_keyword">Meta Keyword</label>
-                            <textarea class="form-control" rows="10" name="meta_keyword" placeholder="Place some text here"></textarea>
-                            @if ($errors->has('meta_keyword'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Post details is erquired.
-                                </div>
-                            @endif
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="meta_description">Meta Description</label>
-                            <textarea class="form-control" rows="10" name="meta_description" placeholder="Place some text here"></textarea>
-                            @if ($errors->has('meta_description'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Post details is erquired.
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
                     <div class="form-group">
-                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Save Post</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Add Blog</button>
                     </div>
                 </form>
             </div>

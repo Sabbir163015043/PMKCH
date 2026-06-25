@@ -1,7 +1,7 @@
 @extends('backend.layouts.master')
 
 @section('title')
-Edit About - Dashboard
+Edit About Us - Dashboard
 @endsection
 
 @section('css')
@@ -20,12 +20,12 @@ Edit About - Dashboard
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1 class="m-0 text-dark">Edit About</h1>
+          <h1 class="m-0 text-dark">Edit About Us</h1>
         </div><!-- /.col -->
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
             <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active"> <a href="{{ route('admin.about') }}">Abouts</a></li>
+            <li class="breadcrumb-item active"> <a href="{{ route('admin.about') }}">About Us</a></li>
           </ol>
         </div><!-- /.col -->
       </div><!-- /.row -->
@@ -51,40 +51,10 @@ Edit About - Dashboard
                     
                     <div class="form-group row">
                         <div class="col-lg-12 col-md-12 col-12">
-                            <label for="main_title">Main Title</label>
-                            <input type="text" class="form-control" id="main_title" name="main_title" value="{{ $about->main_title }}" placeholder="Enter Main Title">
+                            <label for="main_title"> Title</label>
+                            <input type="text" class="form-control" id="main_title" name="main_title" value="{{ $about->main_title }}" placeholder="Enter Title">
                         </div>
-                    </div>
-                    <div class="form-group row">
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="title">Title One</label>
-                            <input type="text" class="form-control" id="title" name="title" value="{{ $about->title }}" placeholder="Enter Title">
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="title_two">Title Two</label>
-                            <input type="text" class="form-control" id="title_two" name="title_two" value="{{ $about->title_two }}" placeholder="Enter Title">
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                    <div class="col-lg-6 col-md-6 col-12">
-                            <label for="short_description">Short Note One</label>
-                            <textarea class="form-control" rows="2" name="short_description" placeholder="Place some text here">{{$about->short_description}}</textarea>
-                            @if ($errors->has('short_description'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Post details is erquired.
-                                </div>
-                            @endif
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="short_description_two">Short Note Two</label>
-                            <textarea class="form-control" rows="2" name="short_description_two" placeholder="Place some text here">{{$about->short_description_two}}</textarea>
-                            @if ($errors->has('short_description_two'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Post details is erquired.
-                                </div>
-                            @endif
-                        </div> 
-                    </div>
+                    </div>                 
                     
                     <div class="form-group row">
                         <div class="col-lg-6 col-md-6 col-12">

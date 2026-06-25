@@ -10,24 +10,76 @@
         <div class="modal-body">
             <form class="row" action="{{ route('admin.user.store') }}" method="POST" novalidate="novalidate" enctype="multipart/form-data">
                 @csrf
-                <div class="form-group col-lg-6 col-md-6 col-6">
+                <div class="form-group col-lg-4 col-md-4 col-6">
                     <label for="name">Name</label>
                     <input type="text" class="form-control" id="name" name="name" required placeholder="Enter User Name">
                 </div>
 
-                <div class="form-group col-lg-6 col-md-6 col-6">
+                <div class="form-group col-lg-4 col-md-4 col-6">
                     <label for="username">Username</label>
                     <input type="text" class="form-control" id="username" name="username" required placeholder="Enter Username">
                 </div>
 
-                <div class="form-group col-lg-6 col-md-6 col-6">
-                    <label for="email">Email</label>
-                    <input type="email" class="form-control" id="email" name="email" required placeholder="Enter Role email">
+                <div class="form-group col-lg-4 col-md-4 col-6">
+
+                    <label>Zone Name</label>
+
+                    <select class="form-control select2"
+                            name="zone_id"
+                            id="zoneSelect"
+                            required>
+
+                        <option value="">
+                            --- Select Zone ---
+                        </option>
+
+                        @foreach($zones as $zone)
+
+                            <option value="{{ $zone->id }}">
+                                {{ $zone->branch_name }}
+                            </option>
+
+                        @endforeach
+
+                    </select>
+                </div>
+                <div class="form-group col-lg-4 col-md-4 col-6">
+
+                    <label>Branch Name</label>
+
+                   <select class="form-control select2"
+                            name="branch_id"
+                            id="branchSelect"
+                            required>
+
+                        <option value="">
+                            --- Select Branch ---
+                        </option>
+
+                    </select>
+
                 </div>
 
-                <div class="form-group col-lg-6 col-md-6 col-6">
+                <div class="form-group col-lg-4 col-md-4 col-4">
+                    <label for="specility">Specility</label>
+                    <input type="text" class="form-control" id="specility" name="specility" required placeholder="Enter Specility">
+                </div>
+                <div class="form-group col-lg-4 col-md-4 col-4">
+                    <label for="designation">Education</label>
+                    <input type="text" class="form-control" id="designation" name="designation" required placeholder="Enter Education">
+                </div>
+                <div class="form-group col-lg-4 col-md-6 col-12">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="Enter email">
+                </div>
+
+                <div class="form-group col-lg-4 col-md-6 col-12">
                     <label for="phone">Phone</label>
                     <input type="text" class="form-control" id="phone" name="phone" required placeholder="Phone number must be start  01/+8801/8801 ">
+                </div>
+                <div class="form-group col-lg-4 col-md-6 col-12">
+                    <label for="employe_id">Employee ID</label>
+                    <input type="number" class="form-control" id="employe_id" name="employe_id" required placeholder="Employee ID must be Number ">
                 </div>
 
                 <div class="form-group col-lg-6 col-md-6 col-6">
@@ -45,7 +97,19 @@
                     <select class="form-control select2" name="role_id" style="width: 100%;">
                         <option selected="selected">---Select One---</option>
                         @foreach ($roles as $role)
-                            <option value="{{ $role->id }}">{{ $role->name }}</option>
+                            {{-- Role ID 1 শুধু Role ID 1 user দেখবে --}}
+                            @if($role->id == 1)
+                                @if(auth()->user()->role_id == 1)
+                                    <option value="{{ $role->id }}">
+                                        {{ $role->name }}
+                                    </option>
+                                @endif
+                            @else
+                                <option value="{{ $role->id }}">
+                                    {{ $role->name }}
+                                </option>
+                            @endif
+
                         @endforeach
                     </select>
                 </div>
@@ -65,7 +129,7 @@
                 </div>
         </div>
         <div class="modal-footer justify-content-between">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
         </form>
@@ -74,3 +138,42 @@
     </div>
     <!-- /.modal-dialog -->
   </div>
+<script>
+
+    $(document).ready(function () {
+
+        let allBranches = @json($branches);
+
+        $('#zoneSelect').on('change', function () {
+
+            let zoneId = $(this).val();
+
+            $('#branchSelect').html(
+                '<option value="">--- Select Branch ---</option>'
+            );
+
+            if (zoneId != '') {
+
+                $.each(allBranches, function (index, branch) {
+
+                    if (branch.parent_zone == zoneId) {
+
+                        $('#branchSelect').append(
+                            `<option value="${branch.id}">
+                                ${branch.branch_name}
+                            </option>`
+                        );
+
+                    }
+
+                });
+
+            }
+
+            $('#branchSelect').trigger('change');
+
+        });
+
+    });
+
+</script>

@@ -48,19 +48,15 @@
                 <thead>
                 <tr>
                   <th width="5%">#SL</th>
-                  <th width="50%">Image</th>
-                  <th width="50%">Title</th>
-                  <th width="20%">Status</th>
-                  <th >Action</th>
+                  <th width="40%">Title</th>
+                  <th width="10%">Status</th>
+                  <th width="20%">Action</th>
                 </tr>
                 </thead>
                 <tbody>
                     @foreach ($services as $key=>$service)
                         <tr>
                             <td>{{$loop->index+1}}</td>
-                            <td>
-                                <img src="{{ URL::to($service->image) }}" alt="Feature Image" style="height: 60px; width: 100px;">
-                            </td>
                             <td>{{$service->title}}</td>
                             <td>
                                 @if($service->status == 1)
@@ -91,43 +87,13 @@
                                             <div class="form-group">
                                                 <label for="title">Title</label>
                                                 <input type="text" class="form-control" id="title" name="title" value="{{ $service->title }}" placeholder="Enter Service Name">
-                                            </div>
-
+                                            </div>                                            
                                             <div class="form-group">
-                                                <label for="image">Image</label>
-                                                <div class="input-group">
-                                                    <div class="custom-file">
-                                                        <input type="file" class="custom-file-input upload" id="image" name="image" type="file" accept="image/*" onchange="readURL(this);">
-                                                        <label class="custom-file-label" for="image">Choose file</label>
-                                                    </div>
-                                                    <div class="input-group-append">
-                                                        <span class="input-group-text" id="">Upload</span>
-                                                    </div>
-                                                    @if ($errors->has('image'))
-                                                        <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                                            Image is erquired.
-                                                        </div>
-                                                    @endif
-                                                </div><br>
-                                                <div class="row">
-                                                    <div class="col-3">
-                                                        <div class="input-group">
-                                                            <img src="{{ URL::to($service->image) }}" class="thumb-lg img-circle img-thumbnail" alt="featire image" name="old_photo" height="100px" width="100px">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <div class="input-group">
-                                                            <div class="newEmployeeUploadImg"><img id="photo" src="#" /></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group">
-                                              <label for="details"> Description</label>
-                                              <textarea class="form-control" rows="5" name="details" placeholder="Place some text here">{{$service->details}}</textarea>
+                                              <label for="details"> Details</label>
+                                              <textarea id="mytextarea" class="textarea" rows="5" name="details" placeholder="Place some text here">{{$service->details}}</textarea>
                                               @if ($errors->has('details'))
                                                   <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                                      Post details is erquired.
+                                                      Service details is erquired.
                                                   </div>
                                               @endif
                                           </div>
@@ -179,29 +145,9 @@
                             <label for="title">Title</label>
                             <input type="text" class="form-control" id="title" name="title" placeholder="Enter title">
                         </div>
-
                         <div class="form-group">
-                            <label for="image">Image</label>
-                            <div class="input-group">
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input upload" id="image" name="image" type="file" accept="image/*" required onchange="readURL(this);">
-                                    <label class="custom-file-label" for="image">Choose file</label>
-                                </div>
-                                <div class="input-group-append">
-                                    <span class="input-group-text" id="">Upload</span>
-                                </div>
-                                @if ($errors->has('image'))
-                                    <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                        Image is erquired.
-                                    </div>
-                                @endif
-                            </div><br>
-                            <div class="newEmployeeUploadImg"><img id="photo" src="#" /></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="details"> Description</label>
-                            <textarea class="form-control" rows="5" name="details" placeholder="Place some text here"></textarea>
+                            <label for="details"> Details</label>
+                            <textarea id="mytextarea" class="textarea" rows="5" name="details" placeholder="Place some text here"></textarea>
                             @if ($errors->has('details'))
                                 <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
                                     Post details is erquired.

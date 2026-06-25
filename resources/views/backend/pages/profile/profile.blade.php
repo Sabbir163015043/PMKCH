@@ -66,6 +66,7 @@
             <strong><i class="fas fa-id-badge mr-1"></i> User Name</strong>
 
             <p class="text-muted">{{ $profile_info->username }}</p>
+            <hr>
 
             <hr>
             <strong><i class="fas fa-envelope mr-1"></i> E-mail</strong>

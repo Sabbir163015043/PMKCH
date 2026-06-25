@@ -11,13 +11,7 @@ class FeadbackController extends Controller
 {
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
-            'name' => 'required|min:5|max:100',
-            'email' => 'required',
-            'phone' => 'required|min:11|max:14',
-            'message' => 'required|min:4|max:5000',
-        ]);
-
+        
     $feadback = new Feadback();
 
     $feadback->name = $request->input('name');
@@ -33,7 +27,7 @@ class FeadbackController extends Controller
     return redirect()->back()->with('message','Your Massage Send Sussesfully . We Will Contact as soon as possible');
 
     }
-
+    
     public function show()
     {
         $website = Website::latest()->first();

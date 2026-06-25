@@ -1,38 +1,51 @@
 @extends('frontend.layouts.master')
 
 @section('content')
-<section class="breadcrumbs">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-12 text-center">
-                <ol class="breadcrumb darklinks">
-                    <li> <a href="#"> Home </a> </li>
-                    <li class="active"> <span>Service</span> </li>
+
+  <div class="page-heading py-3" style="background-image: url({{ asset('frontend/assets/images/others/bg.jpg')}});">
+        <div class="container">
+            <h4 class="h4 mb-3 page-heading-title text-uppercase">{{$service_details->title}}</h4>
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{route('service')}}">Service</a></li>
                 </ol>
-            </div>
+            </nav>
         </div>
     </div>
-</section>
+    <!-- End Page Heading -->
 
-
-<section class="main-content">
-    <div class="container">
-        <div class="row">
-           
-            <div class="col-lg-12">
-                <div class="details-content">
-                    <div class="product-thumb">
-                        <img class="img-fluid" src="{{asset($services->image)}}" alt="">
+    <div class="blog-section py-sm-5 py-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-9">
+                    <div class="desc-box">
+                        <p>
+                            {!! $service_details->details !!}
+                        </p>
                     </div>
-                    <div class="item-content">
-                        <h1 class="entry-title" style="text-align: center">{{$services->title}}</h1>
-                        <p>{!!$services->details!!}</p>
-                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <aside>
+                        <div class="mb-4">
+                            <h4 class="h6 text-uppercase text-dark mb-1">Total Service List</h4>
+                            <div class="small-line-border-2"><br></div>
+                            <ul class="list-unstyled">
+                                 @foreach ($recents as $key=> $service)
+                                <li class="mb-3"><a class="text-sm" href="{{ route('service-details',$service->slug) }}"><i
+                                            class="fad fa-caret-right text-base me-1"></i>{{$service->title}}</a>
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        
+                    </aside>
                 </div>
             </div>
         </div>
     </div>
-</section>
-</section>
+    <!-- 
+
 @endsection
 

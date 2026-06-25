@@ -19,7 +19,7 @@ class RoleController extends Controller
      */
     public function index()
     {
-        $roles = Role::all();
+        $roles = Role::where('id', '!=', 1)->get();
         $website = Website::latest()->first();
         return view('backend.pages.usermanage.role', compact('roles', 'website'));
     }

@@ -18,13 +18,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 class ProductController extends Controller
 {
-    public function index()
-    {
-        $category = Category::latest()->get();
-        $about = About::latest()->first();
-        $posts = Post::orderBy('id','DESC')->where('status',1)->paginate(9);
-        return view('frontend.pages.product', compact('posts','category','about'));
-    }
+    
     public function categoryproduct($id)
     {
         $about = About::latest()->first();
@@ -34,7 +28,7 @@ class ProductController extends Controller
         return view('frontend.pages.categoryproduct', compact('posts','category','category_name','about'));
     }
     public function show($slug)
-    { 
+    {
         $about = About::latest()->first();
         $post = Post::where('slug', $slug)->first();
         $category = Category::find($post->cat_id);

@@ -1,7 +1,7 @@
 @extends('backend.layouts.master')
 
 @section('title')
-Career Post- Dashboard
+Career List- Dashboard
 @endsection
 
 @section('css')
@@ -28,12 +28,12 @@ Career Post- Dashboard
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1 class="m-0 text-dark">Career Post</h1>
+          <h1 class="m-0 text-dark">Career List</h1>
         </div><!-- /.col -->
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
             <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">All Career Post</li>
+            <li class="breadcrumb-item active">All Career List</li>
           </ol>
         </div><!-- /.col -->
       </div><!-- /.row -->
@@ -45,7 +45,7 @@ Career Post- Dashboard
     <div class="container-fluid">
         <div class="card card-success">
             <div class="card-header">
-                <h3 class="card-title">All Career Post</h3>
+                <h3 class="card-title">All Career List</h3>
                 <a href="{{ route('admin.career.create') }}" type="button" class="btn btn-default btn-sm new-user btn-text-color" style="position: relative; right: 4%;"><i class="far fa-plus-square"></i> New Career Post</a>
             </div>
             <!-- /.card-header -->
@@ -55,8 +55,8 @@ Career Post- Dashboard
                 <tr>
                     <th width="5%">#SL</th>
                     <th width="20%">Post Name</th>
-                    <th width="20%">Location</th>
-                    <th width="20%">Qualification</th>
+                    <th width="20%">Deadline</th>
+                    <th width="20%">Image</th>
                     <th width="6%">Action</th>
                 </tr>
                 </thead>
@@ -65,8 +65,10 @@ Career Post- Dashboard
                         <tr>
                             <td>{{ $key+1 }}</td>
                             <td>{{ $career->post_name }}</td>
-                            <td>{{ $career->location }}</td>                           
-                            <td>{{ $career->qualification }}</td>                           
+                            <td>{{ $career->deadline }}</td>       
+                            <td>
+                                <img src="{{ URL::to($career->image) }}" alt="Image" style="height: 60px; width: 60px;">
+                            </td>                         
                            <td>
                                 <a href="{{ route('admin.career.edit',$career->id) }}" class="btn btn-success btn-sm"><i class="fas fa-edit"></i></a>
                                 <a onclick="return confirm('Are you sure? Please check again.')" href="{{ route('admin.career.delete',$career->id) }}" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></a>

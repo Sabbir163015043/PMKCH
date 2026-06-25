@@ -54,14 +54,25 @@ Edit Blog - Dashboard
             <div class="card-body">
                 <form class="" action="{{ route('admin.blog.update',$blog->id) }}" method="POST" novalidate="novalidate" enctype="multipart/form-data">
                     @csrf
-                    <div class="form-group">
-                        <label for="title">Blog Title</label>
-                        <input type="text" class="form-control" id="title" name="title" value="{{$blog->title}}" placeholder="Enter blog name">
-                        @if ($errors->has('title'))
-                            <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                Post Name is erquired.
-                            </div>
-                        @endif
+                    <div class="form-group row">
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <label for="title">Blog Title</label>
+                            <input type="text" class="form-control" id="title" name="title" value="{{$blog->title}}" placeholder="Enter Blog Title">
+                            @if ($errors->has('title'))
+                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                    Blog Name is erquired.
+                                </div>
+                            @endif
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <label for="type">Blog Type</label>
+                            <input type="text" class="form-control" id="type" name="type" value="{{$blog->type}}" placeholder="Enter Blog Type">
+                            @if ($errors->has('type'))
+                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                    Blog Type is erquired.
+                                </div>
+                            @endif
+                        </div>
                     </div>
 
                     <div class="form-group row">
@@ -97,7 +108,7 @@ Edit Blog - Dashboard
                     </div>
 
                     <div class="form-group">
-                        <label for="short_description">Short Description</label>
+                        <label for="short_description">Short Note</label>
                         <textarea class="form-control" rows="5" name="short_description" placeholder="Place some text here">{{$blog->short_description}}</textarea>
                         @if ($errors->has('short_description'))
                             <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
@@ -107,7 +118,7 @@ Edit Blog - Dashboard
                     </div>
 
                     <div class="form-group">
-                        <label for="details">Description</label>
+                        <label for="details">Details</label>
                         <textarea id="mytextarea" class="textarea" rows="10" name="details" placeholder="Place some text here" style="width: 100%; height: 200px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 10px;"> {!! $blog->details !!}</textarea>
                         @if ($errors->has('details'))
                             <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
@@ -115,28 +126,8 @@ Edit Blog - Dashboard
                             </div>
                         @endif
                     </div>
-                    <div class="form-group row">
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="meta_keyword">Meta Keyword</label>
-                            <textarea class="form-control" rows="10" name="meta_keyword" placeholder="Place some text here">{{$blog->meta_keyword}}</textarea>
-                            @if ($errors->has('meta_keyword'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    blog details is erquired.
-                                </div>
-                            @endif
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-12">
-                            <label for="meta_description">Meta Description</label>
-                            <textarea class="form-control" rows="10" name="meta_description" placeholder="Place some text here">{{$blog->meta_description}}</textarea>
-                            @if ($errors->has('meta_description'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    blog details is erquired.
-                                </div>
-                            @endif
-                        </div>
-                    </div>
                     <div class="form-group">
-                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Update blog</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Update Blog</button>
                     </div>
                 </form>
             </div>

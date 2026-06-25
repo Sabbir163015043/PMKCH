@@ -34,7 +34,7 @@ Create Career Post - Dashboard
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-right">
             <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active"><a href="">All Career Post</a></li>
+            <li class="breadcrumb-item active"><a href="{{ route('admin.career') }}">All Career Post</a></li>
           </ol>
         </div><!-- /.col -->
       </div><!-- /.row -->
@@ -57,8 +57,8 @@ Create Career Post - Dashboard
 
                     <div class="form-group row">
                         <div class="col-lg-6 col-md-6 col-12">
-                            <label for="post_name"> Post Name</label>
-                            <input type="text" class="form-control" id="post_name" name="post_name" placeholder="Enter post name">
+                            <label for="post_name"> Post Title</label>
+                            <input type="text" class="form-control" id="post_name" name="post_name" placeholder="Enter Post Title">
                             @if ($errors->has('post_name'))
                                 <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
                                     Post name is erquired.
@@ -66,40 +66,50 @@ Create Career Post - Dashboard
                             @endif
                         </div>
                         <div class="col-lg-6 col-md-6 col-12">
-                            <label for="location">Location</label>
-                            <input type="text" class="form-control" id="location" name="location" placeholder="Enter location">
-                            @if ($errors->has('location'))
+                            <label for="deadline">Deadline</label>
+                            <input type="date" class="form-control" id="deadline" name="deadline" placeholder="Enter Last Date">
+                            @if ($errors->has('deadline'))
                                 <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                location name is erquired.
+                                Deadline name is erquired.
                                 </div>
                             @endif
                         </div>
-                    </div>
-
+                    </div> 
                     <div class="form-group row">
-                        <div class="col-lg-12 col-md-12 col-12">
-                            <label for="qualification"> Qualification</label>
-                            <input type="text" class="form-control" id="qualification" name="qualification" placeholder="Enter qualification">
-                            @if ($errors->has('qualification'))
-                                <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                    Qualification is erquired.
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <label for="image">Circular Image</label>
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input upload" id="image" name="image" type="file" accept="image/*" required onchange="readURL(this);">
+                                    <label class="custom-file-label" for="image">Choose file</label>
                                 </div>
-                            @endif
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="">Upload</span>
+                                </div>
+                                @if ($errors->has('image'))
+                                    <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
+                                        Circular Image is erquired.
+                                    </div>
+                                @endif
+                            </div><br>
+                            <div class="newEmployeeUploadImg"><img id="photo" src="#" /></div>
                         </div>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="details"> Details</label>
-                        <textarea id="mytextarea" class="textarea" rows="10" name="details" placeholder="Place some text here"></textarea>
-                        @if ($errors->has('details'))
-                            <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                Post details is erquired.
+                        <div class="col-lg-6 col-md-6 col-12">
+                            <div class="col-lg-3 col-md-3 col-12">
+                                <label for="name">Status</label>
                             </div>
-                        @endif
-                    </div>
-
-                    
+                            <div class="col-lg-9 col-md-9 col-12">
+                                <div>
+                                    <input class="" type="radio" name="status" id="exampleRadios211" value="1" checked>
+                                    <label class="" for="exampleRadios211">Yes</label>
+                                </div>
+                                <div>
+                                    <input class="" type="radio" name="status" id="exampleRadios212" value="0">
+                                    <label class="" for="exampleRadios212">No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                  
 
                     <div class="form-group">
                         <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Save Post</button>

@@ -19,7 +19,7 @@ class CategoryController extends Controller
     public function index()
     {
         $website = Website::latest()->first();
-        $categorys = Category::all();
+        $categorys = Category::orderBy('id', 'DESC')->get();
         return view('backend.pages.category.index', compact('categorys', 'website'));
     }
 
@@ -59,42 +59,8 @@ class CategoryController extends Controller
         return redirect()->route('admin.category')->with('message','Category added Successfully');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'cat_name' => 'required|max:100',
-        ],[
-            'cat_name.required'=> 'Please give a unique category name.'
-        ]);
 
         $data = array();
 
@@ -112,14 +78,11 @@ class CategoryController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        //
+        $category = Category::find($id);
+        $category->delete();
+
+        return redirect()->back()->with('error','Category deleted Successfully!');
     }
 }

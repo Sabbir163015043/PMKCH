@@ -49,6 +49,7 @@ class ServicePostController extends Controller
      */
     public function store(Request $request)
     {
+        return $request;
         $validatedData = $request->validate([
             
             'title' => 'required|min:3|max:255',
@@ -153,7 +154,7 @@ class ServicePostController extends Controller
         date_default_timezone_set("Asia/Dhaka");
         $post->post_time = date("g:i a");
         $post->user_id = Auth::id();
-        $post->status = '1';
+        $post->status = $request->input('status');
         $post_insert = $post->save();
         if ($post_insert) {
             return redirect('admin/service-post')->with('message','Post Update Successfully');

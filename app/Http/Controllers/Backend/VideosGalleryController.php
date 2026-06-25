@@ -44,9 +44,9 @@ class VideosGalleryController extends Controller
         
         $video = new VideosGallery();
 
-        $video->link = $request->input('link');
         $video->title = $request->input('title');
         $video->slug = Str::slug($request->input('title'));
+        $video->link = $request->input('link');
         $video->status = $request->input('status');
 
         $image = $request->file('image');

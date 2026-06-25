@@ -28,11 +28,11 @@ class ServiceController extends Controller
 
     public function store(Request $request)
     {
+       
         $validatedData = $request->validate([
             
             'title' => 'required|min:3|max:255',
-            'details' => 'required',
-            'image' => 'required',
+            'details' => 'required'
         ]);
 
         $services = new Services();
@@ -47,31 +47,11 @@ class ServiceController extends Controller
         $services->status = $request->input('status');
         date_default_timezone_set("Asia/Dhaka");
         $services->post_time = date("g:i a");
-        // $services->user_id = Auth::id();
-        // $services->status = '1';
+
+        $services->save();
+
+        return redirect()->back()->with('message','Service added Successfully');
        
-        $feature_image = $request->file('image');
-        if(isset($feature_image)){
-            $feature_image_name = Str::random(20);
-            $feature_image_ext = strtolower($feature_image->getClientOriginalExtension());
-            $feature_image_full_name = $feature_image_name.'.'.$feature_image_ext;
-            $feature_image_upload_path = 'backend/img/service/';
-            $feature_image_image_url = $feature_image_upload_path.$feature_image_full_name;
-            $feature_image_success = $feature_image->move($feature_image_upload_path, $feature_image_full_name);
-            if ($feature_image_success) {
-                $services->image = $feature_image_image_url;
-                $services_insert = $services->save();
-                if ($services_insert) {
-                    return redirect()->back()->with('message','Service added Successfully');
-                }else{
-                    return redirect()->back()->with('error','Service dose not added!');
-                }
-            }else{
-                return redirect()->back()->with('error','Image not store to folder!');
-            }
-        }else{
-            return redirect()->back()->with('error','Have some different error!');
-        }
     }
 
 public function update(Request $request, $id)
@@ -92,31 +72,13 @@ public function update(Request $request, $id)
         $services->meta_keyword = $request->input('meta_keyword');
         $services->meta_description = $request->input('meta_description');
         $services->post_date = date('d-M-y');
+        $services->status = $request->input('status');
         date_default_timezone_set("Asia/Dhaka");
         $services->post_time = date("g:i a");
-        // $services->user_id = Auth::id();
-        // $services->status = '1';
-        $feature_image = $request->file('image');
-        if(isset($feature_image)){
-            $feature_image_name = Str::random(20);
-            $feature_image_ext = strtolower($feature_image->getClientOriginalExtension());
-            $feature_image_full_name = $feature_image_name.'.'.$feature_image_ext;
-            $feature_image_upload_path = 'backend/img/service/';
-            $feature_image_image_url = $feature_image_upload_path.$feature_image_full_name;
-            $feature_image_success = $feature_image->move($feature_image_upload_path, $feature_image_full_name);
-            if ($feature_image_success) {
-                $services->image = $feature_image_image_url;
-            }else{
-                return redirect()->back()->with('error','Image not store to folder!');
-            }
-        }
 
-        $services_insert = $services->save();
-        if ($services_insert) {
-            return redirect('/admin/service-post')->with('message','Services update Successfully');
-        }else{
-            return redirect()->back()->with('error','Services dose not added!');
-        }
+        $services->save();
+
+        return redirect()->back()->with('warning','Service Update Successfully');
     }
 public function destroy($id)
 {
@@ -128,7 +90,7 @@ public function destroy($id)
 
     $services->delete();
 
-    return redirect()->back()->with('message','Service Post deleted Successfully!');
+    return redirect()->back()->with('error','Service deleted Successfully!');
 }
 
 

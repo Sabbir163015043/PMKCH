@@ -50,19 +50,13 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
-        // $validatedData = $request->validate([
-            
-        //     'title' => 'required|min:3|max:255',
-        //     'details' => 'required',
-        //     'feature_image' => 'required',
-        // ]);
-
+       
         $blog = new Blog();
-        // $post->cat_id = $request->input('cat_id');
         $blog->title = Str::ucfirst($request->input('title'));
         $blog->slug = Str::slug($request->input('title'));
         $blog->short_description = $request->input('short_description');
         $blog->details = $request->input('details');
+        $blog->type = $request->input('type');
         $blog->meta_keyword = $request->input('meta_keyword');
         $blog->meta_description = $request->input('meta_description');
         $blog->post_date = date('d-M-y');
@@ -142,6 +136,7 @@ class BlogController extends Controller
         $blog->slug = Str::slug($request->input('title'));
         $blog->short_description = $request->input('short_description');
         $blog->details = $request->input('details');
+        $blog->type = $request->input('type');
         $blog->meta_keyword = $request->input('meta_keyword');
         $blog->meta_description = $request->input('meta_description');
         $blog->post_date = date('d-M');
@@ -168,7 +163,7 @@ class BlogController extends Controller
 
         $post_insert = $blog->save();
         if ($post_insert) {
-            return redirect('/admin/post-blog')->with('message','Post update Successfully');
+            return redirect('/admin/post-blog')->with('update','Blog update Successfully');
         }else{
             return redirect()->back()->with('error','Post dose not added!');
         }
@@ -204,7 +199,7 @@ class BlogController extends Controller
 
         $post->delete();
 
-        return redirect()->back()->with('message','Blog deleted Successfully!');
+        return redirect()->back()->with('warning','Blog deleted Successfully!');
     }
 }
 

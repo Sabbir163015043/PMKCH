@@ -33,11 +33,11 @@ class ServiceController extends Controller
     }
     public function store(Request $request)
     {
+        
         $validatedData = $request->validate([
             
             'title' => 'required|min:3|max:255',
-            'details' => 'required',
-            'image' => 'required',
+            'details' => 'required'
         ]);
 
         $services = new Services();
@@ -139,7 +139,7 @@ public function destroy($id)
 
     $services->delete();
 
-    return redirect()->back()->with('message','Service Post deleted Successfully!');
+    return redirect()->back()->with('warning','Service Post deleted Successfully!');
 }
 
 

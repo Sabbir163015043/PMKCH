@@ -49,10 +49,24 @@ class CareerController extends Controller
         $careers->location = $request->input('location');
         $careers->qualification = $request->input('qualification');
         $careers->details = $request->input('details');
+        $careers->deadline = $request->input('deadline');
+        $careers->details = $request->input('details');
+        $careers->status = $request->input('status');
+        
+        $image = $request->file('image');
             
-        $careers->save();
+         if(isset($image)){
+            $image_name = Str::random(20);
+            $image_ext = strtolower($image->getClientOriginalExtension());
+            $image_full_name = $image_name.'.'.$image_ext;
+            $image_upload_path = 'backend/img/careers/';
+            $image_url = $image_upload_path.$image_full_name;
+            $image_success = $image->move($image_upload_path, $image_full_name);
+            $careers->image = $image_url;
+        }
 
-        return redirect()->back()->with('message','Career Post added Successfully');
+        $careers->save();
+        return redirect()->back()->with('message','Career added Successfully');
     }
 
     /**
@@ -95,10 +109,27 @@ class CareerController extends Controller
         $careers->location = $request->input('location');
         $careers->qualification = $request->input('qualification');
         $careers->details = $request->input('details');
+        $careers->deadline = $request->input('deadline');
+        $careers->details = $request->input('details');
+        $careers->status = $request->input('status');
             
-        $careers->save();
+        $image = $request->file('image');
 
-        return redirect()->back()->with('message','Career Post Update Successfully');
+            if(isset($image)){
+                if(file_exists($careers->image)){
+                    unlink($careers->image);
+                }
+                $image_name = Str::random(20);
+                $image_ext = strtolower($image->getClientOriginalExtension());
+                $image_full_name = $image_name.'.'.$image_ext;
+                $image_upload_path = 'backend/img/careers/';
+                $image_url = $image_upload_path.$image_full_name;
+                $image_success = $image->move($image_upload_path, $image_full_name);
+                $careers->image = $image_url;
+            }
+
+            $careers->save();
+            return redirect()->back()->with('warning','Career updated Successfully');
     }
 
     /**
@@ -113,6 +144,6 @@ class CareerController extends Controller
         $careers = Career::find($id);
         $careers->delete();
 
-        return redirect()->back()->with('message','Career deleted Successfully!');
+        return redirect()->back()->with('error','Career deleted Successfully!');
     }
 }

@@ -19,7 +19,7 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = Slider::all();
+        $sliders = Slider::orderBy('id', 'DESC')->get();
         $website = Website::latest()->first();
         return view('backend.pages.website.slider', compact('sliders', 'website'));
     }
@@ -42,15 +42,13 @@ class SliderController extends Controller
      */
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
-            'image' => 'required',
-        ]);
 
         $data = array();
         $slider = new Slider();
         $slider->text = Str::ucfirst($request->input('text'));
         $slider->paragraph = Str::ucfirst($request->input('paragraph'));
         $slider->link = $request->input('link');
+        $slider->status = $request->input('status');
 
         $image = $request->file('image');
         if ($image) {
@@ -76,46 +74,35 @@ class SliderController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
-        //
+        $slider = Slider::find($id);        
+        $slider->text = $request->input('text');
+        $slider->paragraph = $request->input('paragraph');
+        $slider->link = $request->input('link');
+        $slider->status = $request->input('status');
+
+        $image = $request->file('image');
+        if(isset($image)){
+            $image_name = Str::random(20);
+            $image_ext = strtolower($image->getClientOriginalExtension());
+            $image_full_name = $image_name.'.'.$image_ext;
+            $image_upload_path = 'backend/img/doctor/';
+            $image_image_url = $image_upload_path.$image_full_name;
+            $image_success = $image->move($image_upload_path, $image_full_name);
+            if ($image_success) {
+                $old_feature_img_path = $slider->image;
+                if(file_exists($old_feature_img_path)){
+                    unlink($old_feature_img_path);
+                }
+                $slider->image = $image_image_url;
+            }
+        }
+
+        $slider->save();
+        return redirect()->back()->with('warning','Slider updated Successfully....');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $old_img = DB::table('sliders')->where('id', $id)->first();
@@ -126,14 +113,14 @@ class SliderController extends Controller
             }
             $delete = DB::table('sliders')->where('id', $id)->delete();
             if($delete){
-                return redirect()->route('admin.slider')->with('message','Banner deleted Successfully!');
+                return redirect()->route('admin.slider')->with('warning','Slider deleted Successfully!');
             }else{
                 return redirect()->route('admin.slider')->with('error','Have some errors!!');
             }
         }else{
             $delete = DB::table('sliders')->where('id', $id)->delete();
             if($delete){
-                return redirect()->route('admin.slider')->with('message','Banner deleted Successfully!');
+                return redirect()->route('admin.slider')->with('message','Slider deleted Successfully!');
             }else{
                 return redirect()->route('admin.slider')->with('error','Have some errors!!');
             }

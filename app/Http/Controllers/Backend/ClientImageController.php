@@ -107,16 +107,16 @@ class ClientImageController extends Controller
         }
 
     }
-    public function destroy($id)
+      public function destroy($id)
     {
-        $clientimg = Clientimage::find($id);
-        $old_feature_img_path = $clientimg->image;
+        $client_image = Clientimage::find($id);
+        $old_feature_img_path = $client_image->image;
         if(file_exists($old_feature_img_path)){
             unlink($old_feature_img_path);
         }
 
-        $clientimg->delete();
+        $client_image->delete();
 
-        return redirect()->back()->with('message','clientimg deleted Successfully!');
+        return redirect()->back()->with('warning','Partner deleted Successfully!');
     }
 }

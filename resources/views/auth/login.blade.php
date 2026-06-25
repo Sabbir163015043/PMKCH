@@ -1,83 +1,82 @@
 @extends('frontend.layouts.master')
 
 @section('meta')
-
 @endsection
-
 @section('content')
-<div class="container">
-    <div class="row justify-content-center" style="margin: 60px 0px 80px 0px !important;">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header text-center text-uppercase bg-black" style="background-color: black;;">
-                    <h3 class="text-white"  >Login</h3>
-                </div>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('login') }}">
-                        @csrf
+<div class="wrapper">
+  <div class="login_box">
 
-                        <div class="form-group row" style="margin-bottom: 10px;">
-                            <label for="email" class="col-md-3 col-form-label text-md-right">{{ __('E-Mail') }}</label>
-
-                            <div class="col-md-9">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-                        
-                        <div class="form-group row" style="margin-bottom: 10px;">
-                            <label for="password" class="col-md-3 col-form-label text-md-right">{{ __('Password') }}</label>
-
-                            <div class="col-md-9">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row" style="margin-bottom: 10px;">
-                            <div class="col-md-6 offset-md-3">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                    <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-8 offset-md-3" >
-                                <button type="submit" class="btn btn-default" style="background:black;color: white; ;">
-                                    {{ __('Login') }}
-                                </button>
-
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="login-header">
+      <span>Login</span>
     </div>
+
+    <form method="POST" action="{{ route('login') }}">
+      @csrf
+
+      {{-- login --}}
+      <div class="input_box">
+        <input
+           type="text"
+            id="login"
+            class="input-field @error('login') is-invalid @enderror"
+            name="login"
+            value="{{ old('login') }}"
+            required
+        >
+        <label for="login" class="label">Email/UserName</label>
+        <i class="bx bx-user icon"></i>
+
+        @error('login')
+          <small class="text-danger">{{ $message }}</small>
+        @enderror
+      </div>
+
+      {{-- Password --}}
+      <div class="input_box">
+        <input
+          type="password"
+          id="password"
+          class="input-field @error('password') is-invalid @enderror"
+          name="password"
+          required
+        >
+        <label for="password" class="label">Password</label>
+        <i class="bx bx-lock-alt icon"></i>
+
+        @error('password')
+          <small class="text-danger">{{ $message }}</small>
+        @enderror
+      </div>
+
+      {{-- Remember + Forgot --}}
+      <div class="remember-forgot">
+        <div class="remember-me">
+          <input
+            type="checkbox"
+            id="remember"
+            name="remember"
+            {{ old('remember') ? 'checked' : '' }}
+          >
+          <label for="remember">Remember me</label>
+        </div>
+
+        <div class="forgot">
+          <a href="{{ route('password.request') }}">Forgot Password?</a>
+        </div>
+      </div>
+
+      {{-- Submit --}}
+      <div class="input_box">
+        <input type="submit" class="input-submit" value="Login">
+      </div>
+
+    </form>
+
+  </div>
 </div>
+
 @endsection
 
 @section('script')
-
 @endsection

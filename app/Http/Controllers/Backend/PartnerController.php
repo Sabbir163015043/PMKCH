@@ -83,6 +83,6 @@ class PartnerController extends Controller
 
         $partners->delete();
 
-        return redirect()->back()->with('message','Partner deleted Successfully!');
+        return redirect()->back()->with('warning','Partner deleted Successfully!');
     }
 }

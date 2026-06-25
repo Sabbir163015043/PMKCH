@@ -6,6 +6,8 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Backend\Attendance;
+use App\Models\Backend\Zone_Branch;
 
 class User extends Authenticatable
 {
@@ -53,5 +55,18 @@ class User extends Authenticatable
     public function role()
     {
         return $this->belongsTo('App\Models\Admin\Role');
+    }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class,'user_id');
+    }
+        public function zone()
+    {
+        return $this->belongsTo(Zone_Branch::class, 'zone_id');
+    }
+
+    public function branch()
+    {
+            return $this->belongsTo(Zone_Branch::class, 'branch_id');
     }
 }

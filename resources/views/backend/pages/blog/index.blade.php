@@ -55,9 +55,9 @@ Blog - Dashboard
                 <tr>
                     <th width="5%">#SL</th>
                     <th width="10%">Image</th>
-                    <th width="20%">Name</th>
-                    <th width="20%">Description</th>
-                    <th width="10%">Status</th>
+                    <th width="20%">Title</th>
+                    <th width="20%">Type</th>
+                    <th width="30%">Note</th>
                     <th width="6%">Action</th>
                 </tr>
                 </thead>
@@ -69,10 +69,8 @@ Blog - Dashboard
                                 <img src="{{ URL::to($blogs->image) }}" alt="Image" style="height: 60px; width: 60px;">
                             </td>
                             <td>{{ $blogs->title }}</td>
+                            <td>{{ $blogs->type }}</td>
                             <td>{!! $blogs->short_description !!}</td>
-                            <td>
-                                <input data-id="{{$blogs->id}}" class="toggle-class" type="checkbox" data-onstyle="success" data-offstyle="danger" data-toggle="toggle" data-on="Active" data-off="Deactive" {{ $blogs->status ? 'checked' : '' }}>
-                            </td> 
                            <td>
                                 <a href="{{ route('admin.blog.edit',$blogs->id) }}" class="btn btn-success btn-sm"><i class="fas fa-edit"></i></a>
                                 <a onclick="return confirm('Are you sure? Please check again.')" href="{{ route('admin.blog.delete',$blogs->id) }}" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></a>

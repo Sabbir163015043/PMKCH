@@ -63,16 +63,6 @@ Service Create - Dashboard
                             </div>
                         @endif
                     </div>
-                    
-                    {{-- <div class="form-group">
-                        <label for="slug">Service Slug</label>
-                        <input type="text" class="form-control" id="slug" name="slug" placeholder="Enter Post slug">
-                        @if ($errors->has('slug'))
-                            <div class="invalid-feedback" style="display: block !important; margin-top: 5px !important">
-                                Post slug is erquired.
-                            </div>
-                        @endif
-                    </div> --}}
 
                     <div class="form-group row">
                         <div class="col-lg-12 col-md-12 col-12">

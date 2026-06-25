@@ -1,44 +1,38 @@
 @extends('frontend.layouts.master')
 
 @section('content')
+<section class="page-title-section" style="background-image: url({{ asset('frontend/assets/images/gallery/page-title.jpg')}});">
+		<div class="container">
+			<div class="contents-wrapper">
+				<h1 class="page-title"> Our Beautiful Projects</h1>
+				<p class="desc">Project : {{$title}}</p>
+				<ul class="breadcrumb">
+					<li><a href="{{route('home')}}">Home</a></li>
+					<li>Projects</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+	<!-- End Page Title Section -->
 
-<section class="page-header section-padding bg-lite">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 order-2 text-center">
-                    <h1 class="text-dark text-10"><strong>Motion Architect Projects</strong></h1>
-                </div>
-                <div class="col-md-12 order-1">
-                    <ul class="breadcrumb d-block text-center">
-                        <li><a href="#">Home</a></li>
-                        <li class="active">{{$title}}</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- End Page Header Section -->
+	<section class="recent-works-section section-padding">
+		<div class="container">
+			<div class="row mix-filter">
+						@foreach ($projects as $key =>$post)
+							<div class="col-lg-4 col-md-4 col-sm-6 p-1 mix cat1">
+								<div class="single-work wow animate__animated animate__fadeInUp">
+									<img loading="lazy" src="{{asset($post->image)}}" alt="{{$post->title}}">
+									<div class="contents">
+										<h5 class="title">{{$post->title}}</h5>
+									</div>
+									<a href="{{asset($post->image)}}" class="block-link item"></a>
+								</div>
+							</div>
+						@endforeach
 
-    <section class="section-padding products-section bg-white">
-        <div class="container">
 
-            <div class="row">
-                @foreach($projects as $key=>$project)
-                    <div class="col-lg-4 col-6 mb-4">
-                        <div class="single-product">
-                            <figure>
-                                <a href="{{ route('project-details',$project->slug) }}"><img src="{{ URL::to($project->image) }}"
-                                        alt="Product Image"></a>
-                                <figcaption>
-                                    <h4 class="item-title">{{$project->title}}</h4>
-                                    <p class="item-exerp">{{$project->short_description}}</p>
-                                    <a class="item-link" href="{{ route('project-details',$project->slug) }}">Read More</a>
-                                </figcaption>
-                            </figure>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+			</div>
+			<!-- <div class="text-center mt-4"><a href="gallery.html" class="primary-btn">View More</a></div> -->
+		</div>
+	</section>
 @endsection

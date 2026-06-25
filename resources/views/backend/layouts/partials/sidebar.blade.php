@@ -11,10 +11,10 @@
       <!-- Sidebar user panel (optional) -->
       <div class="user-panel mt-3 pb-3 mb-3 d-flex">
         <div class="image">
-          <img src="{{ URL::to(Auth::user()->image) }}" class="img-circle elevation-2" alt="User Image">
+          <img src="{{ URL::to(Auth::user()->image) }}" class="img-circle elevation-2" alt="{{ Auth::user()->name }}">
         </div>
         <div class="info">
-          <a href="{{ route('admin.profile') }}" class="d-block">{{ Auth::user()->name }} <i class="fa fa-circle text-success"></i></a>
+          <a href="{{ route('admin.profile') }}" class="d-block">{{ Auth::user()->username  }} <i class="fa fa-circle text-success"></i></a>
         </div>
       </div>
 
@@ -30,7 +30,7 @@
                     </p>
                 </a>
             </li>
-            @if (Auth::user()->role_id == 1)
+            @if (in_array(Auth::user()->role_id, [1,2]))
                 <li class="nav-item has-treeview {{ Route::is('admin.role') || Route::is('admin.user') || Route::is('admin.user.edit') ? 'menu-open' : '' }}">
                     <a href="#" class="nav-link">
                     <i class="nav-icon fas fa-users-cog"></i>
@@ -43,165 +43,74 @@
                     <li class="nav-item">
                         <a href="{{ route('admin.role') }}" class="nav-link {{ Route::is('admin.role') ? 'active' : '' }}">
                         <i class="fas fa-user-tag nav-icon"></i>
-                        <p>Role</p>
+                        <p>
+                            Role
+                            <span class="right badge badge-success">
+                                @php
+                                    echo count(DB::table('roles')->where('id', '!=', 1)->get());
+                                @endphp
+                            </span>
+                        </p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ route('admin.user') }}" class="nav-link {{ Route::is('admin.user') || Route::is('admin.user.edit') ? 'active' : '' }}">
                         <i class="fas fa-user nav-icon"></i>
-                        <p>User</p>
+                        <p>
+                            User
+                            <span class="right badge badge-success">
+                                @php
+                                    echo count(DB::table('users')->where('role_id', '!=', 1)->get());
+                                @endphp
+                            </span>
+                        </p>
                         </a>
                     </li>
                     </ul>
                 </li>
             @endif
-            <li class="nav-item has-treeview {{ Route::is('admin.service-category') || Route::is('admin.service-post') || Route::is('admin.service.create') || Route::is('admin.service.edit') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                    <i class="fab fa-servicestack"></i>
-                <p>
-                      Service Post
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.service-post') }}" class="nav-link {{ Route::is('admin.service-post') || Route::is('admin.service.create') || Route::is('admin.service.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                           Post
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('services')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                </ul>
-                <!-- <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.service-info') }}" class="nav-link {{ Route::is('admin.service-info.store')   ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                           Service Info
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('service_infos')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                </ul> -->
-            </li>
-
-            <li class="nav-item has-treeview {{ Route::is('admin.client') || Route::is('admin.partner') || Route::is('admin.client-create') || Route::is('admin.client-expense') || Route::is('admin.client-report.show') || Route::is('admin.client-report') || Route::is('admin.client-expense-report') || Route::is('admin.clientreview') || Route::is('admin.clientimage') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                    <i class="fab fa-accessible-icon"></i>
-                <p>
-                      Client/Partner
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-
-                    <li class="nav-item">
-                        <a href="{{ route('admin.clientreview') }}" class="nav-link {{ Route::is('admin.clientreview') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                        Client Review
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('client_reviews')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.clientimage') }}" class="nav-link {{ Route::is('admin.clientimage') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                        Client Image
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('clientimages')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.partner') }}" class="nav-link {{ Route::is('admin.partner') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Partner Image
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('partners')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-
-                </ul>
-            </li>
-
-            <!-- <li class="nav-item has-treeview {{ Route::is('admin.expense-category') || Route::is('admin.expense') || Route::is('admin.expense-report') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                    <i class="fas fa-money-bill-alt"></i>
+            @if (in_array(Auth::user()->role_id, [1,2]))
+                <li class="nav-item has-treeview {{ Route::is('admin.zone') || Route::is('admin.zone') || Route::is('admin.zone.edit') || Route::is('admin.zone.update') || Route::is('admin.zone.delete') ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-address-book"></i>
                     <p>
-                        Expense
+                        Area Manage
                         <i class="right fas fa-angle-left"></i>
                     </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.expense-category') }}" class="nav-link {{ Route::is('admin.expense-category') ? 'active' : '' }}">
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('admin.zone') }}" class="nav-link {{ Route::is('admin.zone') || Route::is('admin.zone.edit')|| Route::is('admin.zone.update') || Route::is('admin.zone.delete') ? 'active' : '' }}">
                             <i class="fas fa-arrow-right nav-icon"></i>
                             <p>
-                                Category List
+                                Branch/Zone
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('zone__branches')->get());
+                                    @endphp
+                                </span>
                             </p>
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="{{ route('admin.expense') }}" class="nav-link {{ Route::is('admin.expense') ? 'active' : '' }}">
-                            <i class="fas fa-arrow-right nav-icon"></i>
-                            <p>
-                                Expense List
-                            </p>
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="{{ route('admin.expense-report') }}" class="nav-link {{ Route::is('admin.expense-report') ? 'active' : '' }}">
-                            <i class="fas fa-arrow-right nav-icon"></i>
-                            <p>
-                                Expense Report
-                            </p>
-                        </a>
-                    </li>
-
-                </ul>
-            </li> -->
-
-            <li class="nav-item has-treeview {{ Route::is('admin.category') || Route::is('admin.post') || Route::is('admin.post.create') || Route::is('admin.post.edit') ? 'menu-open' : '' }}">
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            @endif
+            @if (in_array(Auth::user()->role_id, [1,2,6]))
+             <li class="nav-item has-treeview {{ Route::is('admin.category') || Route::is('admin.dristubutor') || Route::is('admin.product') ? 'menu-open' : '' }} ">
                 <a href="#" class="nav-link">
-                <i class="fab fa-product-hunt"></i>
+                <i class="nav-icon fab fa-accessible-icon"></i>
                 <p>
-                    Project Manage
+                    Product Management
+
                     <i class="right fas fa-angle-left"></i>
                 </p>
                 </a>
-
                 <ul class="nav nav-treeview">
                     <li class="nav-item">
                         <a href="{{ route('admin.category') }}" class="nav-link {{ Route::is('admin.category') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
+                        <i class="fas fa-arrow-right nav-icon"></i>
                         <p>
-                            Project Category
+                            Product Category
                             <span class="right badge badge-success">
                                 @php
                                     echo count(DB::table('categories')->get());
@@ -209,243 +118,425 @@
                             </span>
                         </p>
                         </a>
+                    </li>
                     <li class="nav-item">
-                        <a href="{{ route('admin.post') }}" class="nav-link {{ Route::is('admin.post') || Route::is('admin.post.create') || Route::is('admin.post.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
+                        <a href="{{ route('admin.dristubutor') }}" class="nav-link {{ Route::is('admin.dristubutor') ? 'active' : '' }}">
+                        <i class="fas fa-arrow-right nav-icon"></i>
                         <p>
-                            Project Post
+                            Dristubutor
                             <span class="right badge badge-success">
                                 @php
-                                    echo count(DB::table('posts')->get());
+                                    echo count(DB::table('dristubutors')->get());
                                 @endphp
                             </span>
                         </p>
                         </a>
                     </li>
-                    
-                </ul>
-            </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.product') }}" class="nav-link {{ Route::is('admin.product') ? 'active' : '' }}">
+                        <i class="fas fa-arrow-right nav-icon"></i>
+                        <p>
+                            Product
+                            <span class="right badge badge-success">
+                                @php
+                                    echo count(DB::table('products')->get());
+                                @endphp
+                            </span>
+                        </p>
+                        </a>
+                    </li>
 
-            <li class="nav-item has-treeview {{ Route::is('admin.blog') || Route::is('admin.blog.edit') || Route::is('admin.blog.create') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                <i class="nav-icon fas fa-map"></i>
-                <p>
-                    Blog Manage
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.blog') }}" class="nav-link {{ Route::is('admin.blog') || Route::is('admin.blog.create') || Route::is('admin.blog.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Blog Post
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('blogs')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
                 </ul>
             </li>
+            @endif
+            @if (in_array(Auth::user()->role_id, [1,2,3,4]))
+             <li class="nav-item has-treeview {{ Route::is('admin.order')|| Route::is('admin.my-list') || Route::is('admin.product-list') ? 'menu-open' : '' }} ">
+                <a href="#" class="nav-link">
+                <i class="nav-icon fab fa-deviantart"></i>
+                <p>
+                    Product Order
 
-            <li class="nav-item has-treeview {{ Route::is('admin.team') || Route::is('admin.team.edit') || Route::is('admin.team.create') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                <i class="fas fa-money-bill-alt"></i>
-                <p>
-                    Our Management
                     <i class="right fas fa-angle-left"></i>
                 </p>
                 </a>
                 <ul class="nav nav-treeview">
+                    @if (in_array(Auth::user()->role_id, [1,3,4]))
                     <li class="nav-item">
-                        <a href="{{ route('admin.team') }}" class="nav-link {{ Route::is('admin.team') || Route::is('admin.team.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
+                        <a href="{{ route('admin.product-list') }}" class="nav-link {{ Route::is('admin.product-list') ? 'active' : '' }}">
+                        <i class="fas fa-arrow-right nav-icon"></i>
                         <p>
-                            Management List
+                            Create Order
                             <span class="right badge badge-success">
                                 @php
-                                    echo count(DB::table('management')->get());
+                                    echo count(DB::table('products')->get());
                                 @endphp
                             </span>
                         </p>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('admin.team') }}" class="nav-link {{ Route::is('admin.blog.create') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
+                        <a href="{{ route('admin.my-list') }}" class="nav-link {{ Route::is('admin.my-list') ? 'active' : '' }}">
+                        <i class="fas fa-arrow-right nav-icon"></i>
                         <p>
-                            Management Create
+                            My Order
+                        </p>
+                        </a>
+                    </li>
+                    @endif
+                    @if (in_array(Auth::user()->role_id, [1,2,3]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.order') }}" class="nav-link {{ Route::is('admin.order') ? 'active' : '' }}">
+                        <i class="fas fa-arrow-right nav-icon"></i>
+                        <p>
+                           All Order List
                             <span class="right badge badge-success">
                                 @php
-                                    echo count(DB::table('blogs')->get());
+                                    echo count(DB::table('order_manages')->get());
                                 @endphp
                             </span>
                         </p>
                         </a>
                     </li>
+                    @endif
                 </ul>
             </li>
-            <li class="nav-item has-treeview {{ Route::is('admin.videos-gallery') || Route::is('admin.videos-gallery.edit') || Route::is('admin.videos-gallery') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                <i class="nav-icon fas fa-images"></i>
-                <p>
-                    Video Gallery
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.videos-gallery') }}" class="nav-link {{ Route::is('admin.videos-gallery') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Videos List
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('videos_galleries')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            <li class="nav-item has-treeview {{ Route::is('admin.company-profile') || Route::is('admin.company-profile.create') || Route::is('admin.company-profile.edit') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                <i class="nav-icon fas fa-map"></i>
-                <p>
-                    Profile  Manage
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.company-profile') }}" class="nav-link {{ Route::is('admin.company-profile')  || Route::is('admin.company-profile.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Profile List
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('profiles')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.company-profile.create') }}" class="nav-link {{ Route::is('admin.company-profile.create') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Profile Create
-                        </p>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            <li class="nav-item has-treeview {{ Route::is('admin.blog') || Route::is('admin.blog.edit') || Route::is('admin.blog.create') ? 'menu-open' : '' }}">
-                <a href="#" class="nav-link">
-                <i class="nav-icon fas fa-images"></i>
-                <p>
-                   Career 
-                    <i class="right fas fa-angle-left"></i>
-                </p>
-                </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="{{ route('admin.career.create') }}" class="nav-link {{  Route::is('admin.career.create') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Career Post
-                        </p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.career') }}" class="nav-link {{ Route::is('admin.career')  || Route::is('admin.career.edit') ? 'active' : '' }}">
-                          <i class="fas fa-arrow-right nav-icon"></i>
-                        <p>
-                            Career List
-                            <span class="right badge badge-success">
-                                @php
-                                    echo count(DB::table('careers')->get());
-                                @endphp
-                            </span>
-                        </p>
-                        </a>
-                    </li>
-                </ul>
-            </li>
+            @endif
 
-            <!-- <li class="nav-item">
-                <a href="{{ route('admin.image.gallery') }}" class="nav-link {{ Route::is('admin.image.gallery') ? 'active' : '' }}">
-                <i class="nav-icon fas fa-images"></i>
-                <p>
-                    Image Gallery
-                    <span class="right badge badge-success">
-                        @php
-                            echo count(DB::table('image_galleries')->get());
-                        @endphp
-                    </span>
-                </p>
-                </a>
-            </li> -->
-
-            <li class="nav-item1">
-                <a href="{{ route('admin.about') }}" class="nav-link {{ Route::is('admin.about') || Route::is('admin.edit_about') ? 'active' : '' }}">
-                        <i class="fas fa-address-card"></i>
+             {{-- Report  --}}
+             @if (in_array(Auth::user()->role_id, [1,2]))
+            <li class="nav-item has-treeview {{ Route::is('admin.report_product') || Route::is('admin.order_monthly')|| Route::is('admin.report_product_monthly')
+                || Route::is('admin.report_presciption') || Route::is('admin.presciption.search')
+                ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-clipboard-list"></i>
                     <p>
-                        Abouts
+                        Report's
+                        <i class="fas fa-angle-left right"></i>
                     </p>
                 </a>
-          </li>
+                <ul class="nav nav-treeview">
+                    @if (in_array(Auth::user()->role_id, [1,2,3,6]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.report_product_monthly') }}" class="nav-link {{ Route::is('admin.report_product_monthly') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p> Stock Change Report </p>
+                        </a>
+                    </li>
+                    @endif
+                    @if (in_array(Auth::user()->role_id, [1,2]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.report_product') }}" class="nav-link {{ Route::is('admin.report_product') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Report Product (Available)</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.order_monthly') }}" class="nav-link {{ Route::is('admin.order_monthly') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Report Order</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.report_presciption') }}" class="nav-link {{ Route::is('admin.report_presciption')|| Route::is('admin.presciption.search') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Branch Presciption List</p>
+                        </a>
+                    </li>
+                    @endif
+                </ul>
+            </li>
+            @endif
+            @if (in_array(Auth::user()->role_id, [1,2,3,4]))
+            <li class="nav-item has-treeview {{ Route::is('admin.member') || Route::is('admin.member.edit') || Route::is('admin.member.view') || Route::is('admin.presciption') || Route::is('admin.presciption.edit') ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-notes-medical"></i>
+                    <p>
+                        TeleMedicine
+                        <i class="fas fa-angle-left right"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{{ route('admin.member') }}" class="nav-link {{ Route::is('admin.member') || Route::is('admin.member.edit') || Route::is('admin.member.view') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Patient Profile
+                                <span class="right badge badge-success">
+                                @php
+                                    echo count(DB::table('patient_profiles')->get());
+                                @endphp
+                            </span>
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.presciption') }}" class="nav-link {{ Route::is('admin.presciption') || Route::is('admin.presciption.edit') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>My Prescription</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            @endif
+            @if (in_array(Auth::user()->role_id, [1,2,3,4]))
+            <li class="nav-item has-treeview {{ Route::is('admin.product_sell') || Route::is('admin.product_sell_all') || Route::is('admin.product_sell.edit') || Route::is('admin.product_sell.view') || Route::is('admin.product_sell.update')
+                || Route::is('admin.branch_work') || Route::is('admin.branch_work.edit')  || Route::is('admin.branch_work.view') || Route::is('admin.all_work')
+                ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-solid fa-calendar-day"></i>
+                    <p>
+                        Dailly Activities
+                        <i class="fas fa-angle-left right"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    @if (in_array(Auth::user()->role_id, [1,3,4]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.product_sell') }}" class="nav-link {{ Route::is('admin.product_sell') || Route::is('admin.product_sell.edit') || Route::is('admin.product_sell.view') || Route::is('admin.product_sell.update')
 
-          {{-- <li class="nav-item1">
-            <a href="{{ route('admin.mision') }}" class="nav-link {{ Route::is('admin.mision') || Route::is('admin.edit_mision') ? 'active' : '' }}">
-                <i class="nav-icon fas fa-images"></i>
-                <p>
-                    Mission & Vision
-                </p>
-            </a>
-        </li> --}}
+                         ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Product(Sell)
+                            </p>
+                        </a>
+                    </li>
 
-          <li class="nav-item1">
-            <a href="{{ route('admin.feadback') }}" class="nav-link {{ Route::is('admin.feadback')  ? 'active' : '' }}">
-                <i class="fas fa-comment-dots"></i>
-                <p>
-                    Customer Feedback
-                    <span class="right badge badge-success">
-                        @php
-                            echo count(DB::table('image_galleries')->get());
-                        @endphp
-                    </span>
-                </p>
-            </a>
-        </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.branch_work') }}" class="nav-link {{ Route::is('admin.branch_work') || Route::is('admin.branch_work.edit')  || Route::is('admin.branch_work.view') || Route::is('admin.branch_work.update') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p> Work List
 
-          {{-- <li class="nav-header">EXAMPLES</li> --}}
-          {{-- Website Management --}}
-          <li class="nav-item has-treeview {{ Route::is('admin.website') || Route::is('admin.slider') ? 'menu-open' : '' }}">
-            <a href="#" class="nav-link">
-                <i class="nav-icon fas fa-sitemap"></i>
-                <p>
-                    Website
-                    <i class="fas fa-angle-left right"></i>
-                </p>
-            </a>
-            <ul class="nav nav-treeview">
-                <li class="nav-item">
-                    <a href="{{ route('admin.slider') }}" class="nav-link {{ Route::is('admin.slider') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-sliders-h"></i>
-                        <p>Sliders</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.website') }}" class="nav-link {{ Route::is('admin.website') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-cog"></i>
-                        <p>Site Setting</p>
-                    </a>
-                </li>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+
+                    @if (in_array(Auth::user()->role_id, [1,2,3]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.product_sell_all') }}" class="nav-link {{ Route::is('admin.product_sell_all') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>All Product(Sell)
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('product_sells')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.all_work') }}" class="nav-link {{ Route::is('admin.all_work') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p> All Work List
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('works')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                </ul>
+            </li>
+            @endif
+            @if (in_array(Auth::user()->role_id, [1,2,3,4]))
+            <li class="nav-item has-treeview {{ Route::is('admin.support') || Route::is('admin.support.store') || Route::is('admin.support.view') || Route::is('admin.asigned_support')
+              || Route::is('admin.asigned_support') || Route::is('admin.asigned_support.view')|| Route::is('admin.issue_list')|| Route::is('admin.list_view_details')
+                ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-solid fa-headset"></i>
+                    <p>
+                        Support Center
+                        <i class="fas fa-angle-left right"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                   @if (in_array(Auth::user()->role_id, [1,4]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.support') }}" class="nav-link {{ Route::is('admin.support')|| Route::is('admin.support.store') || Route::is('admin.support.view')  ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>My Issue
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('support__centers')->where('user_cre', auth()->id())->where('action', 'Pending')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                    @if (in_array(Auth::user()->role_id, [3]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.asigned_support') }}" class="nav-link {{ Route::is('admin.asigned_support')|| Route::is('admin.asigned_support.view') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Assigned Issue
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('support__centers')->where('user_id', auth()->id())->where('action', 'Pending')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                    @if (in_array(Auth::user()->role_id, [1,2]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.issue_list') }}" class="nav-link {{ Route::is('admin.issue_list') || Route::is('admin.list_view_details')  ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>All Issue
+                                <span class="right badge badge-success">
+                                    @php
+                                         echo count(DB::table('support__centers')->where('action', 'Pending')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                </ul>
+            </li>
+            @endif
+            <li class="nav-item has-treeview {{ Route::is('admin.leave') || Route::is('admin.leave.store') || Route::is('admin.leave.view')
+             || Route::is('admin.leave_all') || Route::is('admin.attendance') || Route::is('admin.attendance_list') || Route::is('admin.attendance.edit') || Route::is('admin.attendance.update')
+                            || Route::is('admin.attendance.delete') || Route::is('admin.attendance.create') || Route::is('admin.attendance.store') || Route::is('admin.employe')
+                            || Route::is('admin.employe.edit') || Route::is('admin.employe.update') || Route::is('admin.employe.delete')|| Route::is('admin.employe.view')
+                            || Route::is('admin.designation') || Route::is('admin.designation.edit') || Route::is('admin.designation.update') || Route::is('admin.designation.delete')
+                            || Route::is('admin.history') || Route::is('admin.history.edit') || Route::is('admin.history.update') || Route::is('admin.history.delete')
+                ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-solid fa-biohazard"></i>
+                    <p>
+                        Human Resources
+                        <i class="fas fa-angle-left right"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{{ route('admin.leave') }}" class="nav-link {{ Route::is('admin.leave')|| Route::is('admin.leave.store') || Route::is('admin.leave.view')  ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>My Leave
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('leave_apllications')->where('user_id', auth()->id())->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @if (in_array(Auth::user()->role_id, [1,2,3,5]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.leave_all') }}" class="nav-link {{ Route::is('admin.leave_all') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>All Leave
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('leave_apllications')->where('status', 'Pending')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                    <li class="nav-item d-lg-none">
+                        <a href="{{ route('admin.attendance') }}" class="nav-link {{ Route::is('admin.attendance') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Attendance
+                            </p>
+                        </a>
+                    </li>
+                    @if (in_array(Auth::user()->role_id, [1,2,3,5]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.attendance_list') }}" class="nav-link {{ Route::is('admin.attendance_list') || Route::is('admin.attendance.edit') || Route::is('admin.attendance.update')
+                            || Route::is('admin.attendance.delete') || Route::is('admin.attendance.create') || Route::is('admin.attendance.store')
+                        ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Attendance List
+                                <span class="right badge badge-success">
+                                    @php
+                                         echo DB::table('attendances')->whereDate('attendance_date', today())->whereNotNull('check_in')->count();
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                    @if (in_array(Auth::user()->role_id, [1,2,5]))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.employe') }}" class="nav-link {{ Route::is('admin.employe') || Route::is('admin.employe.edit') || Route::is('admin.employe.update')
+                            || Route::is('admin.employe.delete') || Route::is('admin.employe.view')
+                        ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Employe List
+                                <span class="right badge badge-success">
+                                    @php
+                                         echo count(DB::table('employeds')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.designation') }}" class="nav-link {{ Route::is('admin.designation') || Route::is('admin.designation.edit') || Route::is('admin.designation.update')
+                            || Route::is('admin.designation.delete')
+                        ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Designation Table
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('designations')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.history') }}" class="nav-link {{ Route::is('admin.history') || Route::is('admin.history.edit') || Route::is('admin.history.update')
+                            || Route::is('admin.history.delete') || Route::is('admin.history.create') || Route::is('admin.history.store')
+                        ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Employe History
+                                <span class="right badge badge-success">
+                                    @php
+                                        echo count(DB::table('employe_histories')->get());
+                                    @endphp
+                                </span>
+                            </p>
+                        </a>
+                    </li>
+                    @endif
+                </ul>
+            </li>
+
+
+             {{-- Website Management --}}
+             @if (in_array(Auth::user()->role_id, [1,2]))
+            <li class="nav-item has-treeview {{ Route::is('admin.website') || Route::is('admin.ads') || Route::is('admin.notice')
+
+             ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-sitemap"></i>
+                    <p>
+                        Setting
+                        <i class="fas fa-angle-left right"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{{ route('admin.website') }}" class="nav-link {{ Route::is('admin.website') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-cog"></i>
+                            <p>Site Setting</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.notice') }}" class="nav-link {{ Route::is('admin.notice') ? 'active' : '' }}">
+                            <i class="fas fa-arrow-right nav-icon"></i>
+                            <p>Notice</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            @endif
+
             </ul>
           </li>
         </ul>

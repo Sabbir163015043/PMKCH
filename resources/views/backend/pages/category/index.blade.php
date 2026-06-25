@@ -1,7 +1,7 @@
 @extends('backend.layouts.master')
 
 @section('title')
-    Product Category - Dashboard
+    Category - Dashboard
 @endsection
 
 @section('css')
@@ -48,8 +48,8 @@
                 <thead>
                 <tr>
                   <th width="5%">#SL</th>
-                  <th width="30%">P. Category</th>
-                  <th width="30%">Name</th>
+                  <!-- <th width="30%">P. Category</th> -->
+                  <th width="60%">Name</th>
                   <th width="20%">Status</th>
                   <th >Action</th>
                 </tr>
@@ -58,7 +58,7 @@
                     @foreach ($categorys as $key=>$category)
                         <tr>
                             <td>{{$loop->index+1}}</td>
-                            <td>
+                            <!-- <td>
                                 @php
                                     $p_cat = DB::table('categories')->where('id', $category->parent_cat)->first();
                                 @endphp
@@ -67,7 +67,7 @@
                                 @else
                                     <span>No P.Category</span>
                                 @endif
-                            </td>
+                            </td> -->
                             <td>{{ $category->cat_name }}</td>
                             <td>
                                 @if($category->status == 1)
@@ -78,6 +78,8 @@
                             </td>
                             <td>
                                 <a href="" class="btn btn-success btn-sm" data-toggle="modal" data-target="#edit_{{$key}}"><i class="fas fa-edit"></i></a>
+                                <a onclick="return confirm('Are you sure? Please check again.')" href="{{ route('admin.category.delete',$category->id) }}" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></a>
+
                             </td>
                         </tr>
                         <div class="modal fade" id="edit_{{$key}}" tabindex="-1" role="dialog" aria-labelledby="divisionEditModalLabel" aria-hidden="true">
@@ -93,7 +95,7 @@
                                         </div>
                                         <div class="modal-body">
 
-                                            <div class="form-group">
+                                            <!-- <div class="form-group">
                                                 <label for="title">Parent Category</label>
                                                 <select class="form-control select2" style="width: 100%;" name="parent_cat">
                                                     <option value="">---Select One---</option>
@@ -106,7 +108,7 @@
                                                         Category is erquired.
                                                     </div>
                                                 @endif
-                                            </div>
+                                            </div> -->
 
                                             <div class="form-group">
                                                 <label for="CategoryName">Name</label>
@@ -155,7 +157,7 @@
                     </div>
                     <div class="card-body">
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label for="title">Parent Category</label>
                             <select class="form-control select2" style="width: 100%;" name="parent_cat">
                                 <option selected="selected" value="">---Select One---</option>
@@ -168,11 +170,11 @@
                                     Category is erquired.
                                 </div>
                             @endif
-                        </div>
+                        </div> -->
 
                         <div class="form-group">
                             <label for="CategoryName">Name</label>
-                            <input type="text" class="form-control" id="CategoryName" name="cat_name" required placeholder="Enter Category Name">
+                            <input type="text" class="form-control" id="CategoryName" name="cat_name" required placeholder="Enter Name">
                         </div>
 
 
